@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <link
+      href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css"
+      rel="stylesheet"
+    />
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr/dist/l10n/vn.js"></script>
+
+    <title>Tool Vé Phà</title>
+
+    <style>
+      /* ---- STYLE CHO TAB ---- */
+      .tabs {
+        display: flex;
+        margin-bottom: 20px;
+        border-bottom: 2px solid #ddd;
+      }
+      .tab {
+        padding: 10px 20px;
+        cursor: pointer;
+        border: 1px solid #ccc;
+        border-bottom: none;
+        background: #f1f1f1;
+        margin-right: 5px;
+        border-radius: 5px 5px 0 0;
+      }
+      .tab.active {
+        background: white;
+        border-bottom: 2px solid white;
+        font-weight: bold;
+      }
+
+      .tab-content {
+        display: none;
+      }
+      .tab-content.active {
+        display: block;
+      }
+
+      /* ---- FORM STYLE (giữ nguyên style cũ của bạn) ---- */
+      .form-grid {
+        display: grid;
+        grid-template-columns: 170px 400px;
+        gap: 12px 20px;
+        align-items: center;
+      }
+      label {
+        font-weight: bold;
+      }
+      input,
+      select {
+        padding: 6px;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+        width: 100%;
+        box-sizing: border-box;
+      }
+      button {
+        margin-top: 15px;
+        padding: 8px 16px;
+        width: 50%;
+        background: #28a745;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+      }
+      button:hover {
+        background: #218838;
+      }
+
+      .select2-container {
+        width: 100% !important;
+      }
+
+      .select2-selection {
+        overflow: visible !important;
+      }
+
+      .select2-selection__rendered {
+        white-space: nowrap !important;
+        text-overflow: clip !important;
+        overflow: hidden !important;
+      }
+
+      .swal2-confirm,
+      .swal2-cancel {
+        width: auto !important;
+        margin: 0 !important;
+        padding: 0.625em 1.1em !important;
+        border-radius: 0.25em !important;
+      }
+
+      .swal-left-text {
+        text-align: left !important;
+      }
+
+      .swal-actions-space {
+        gap: 20px !important; /* tăng hoặc giảm tùy ý */
+      }
+
+      /* Bao toàn bộ phần tháng + năm */
+      .flatpickr-current-month {
+          height: 40px !important;   /* chiều cao bạn muốn */
+          display: flex !important;
+          align-items: center !important;
+          overflow: visible !important;     /* QUAN TRỌNG: không cắt chữ */
+          padding: 0 !important;
+      }
+
+      /* Dropdown tháng */
+      .flatpickr-monthDropdown-months {
+          height: 40px !important;
+          line-height: 40px !important; 
+          display: flex !important;
+          align-items: center !important;
+          overflow: visible !important;
+          padding: 0 6px !important;
+      }
+
+      /* Ô nhập năm */
+      .numInput.flatpickr-year {
+          height: 40px !important;
+          display: flex !important;
+          align-items: center !important;
+          line-height: normal !important;   /* tránh kéo giãn chữ */
+          overflow: visible !important;      /* chữ không bị cắt */
+          padding: 0 6px !important;
+          width: 70px !important;
+      }
+
+      /* Nhóm nút prev/next tháng */
+      .flatpickr-month {
+          overflow: visible !important;
+      }
+    </style>
+  </head>
+
+  <body style="font-family: Arial; padding: 20px">
+    <!-- ----------------- TAB MENU ----------------- -->
+    <div class="tabs">
+      <div class="tab active" onclick="openTab('tabPha')">Thêm Vé Phà</div>
+      <div class="tab" onclick="openTab('tabHuy')">Thêm Vé Hủy</div>
+    </div>
+
+    <!-- ----------------- TAB 1: THÊM VÉ PHÀ ----------------- -->
+    <div id="tabPha" class="tab-content active">
+      <h2 style="text-align: center">Thêm Vé Phà</h2>
+
+      <div class="form-grid">
+        <label>Chọn phà:</label>
+        <select id="pha" onchange="showForm()">
+          <option value="">-- Chọn --</option>
+          <option value="Dinh_Khao">Đình Khao</option>
+          <option value="Dai_Ngai">Đại Ngãi</option>
+        </select>
+      </div>
+
+      <br />
+
+      <div id="formNhap" class="form-grid" style="display: none">
+        <label>Fkey:</label>
+        <input id="fkey" type="text" />
+
+        <label>Ký hiệu:</label>
+        <input id="kyhieu" type="text" />
+
+        <label>Số vé điện tử (No):</label>
+        <input id="sovedientu" type="text" />
+
+        <label>Biển số xe:</label>
+        <input id="biensoxe" type="text" />
+
+        <label>Tài khoản đăng nhập:</label>
+        <select id="id_dangnhap"></select>
+
+        <label>Nhân viên bán:</label>
+        <select id="id_nhanvien"></select>
+
+        <label>Số lượng xe:</label>
+        <input id="soluongxe" type="number" />
+      </div>
+
+      <div id="btnContainer" style="text-align: center; margin-top: 15px; display: none">
+        <button onclick="confirmAdd()">Thêm</button>
+      </div>
+
+      <h3>Kết quả:</h3>
+      <pre id="log"></pre>
+    </div>
+
+    <!-- ----------------- TAB 2: THÊM VÉ HỦY ----------------- -->
+    <div id="tabHuy" class="tab-content">
+      <h2 style="text-align: center">Thêm Vé Hủy</h2>
+
+      <div class="form-grid">
+        <label>Chọn phà:</label>
+        <select id="pha_Huy" onchange="showForm_Huy()">
+          <option value="">-- Chọn --</option>
+          <option value="Dinh_Khao">Đình Khao</option>
+          <option value="Dai_Ngai">Đại Ngãi</option>
+        </select>
+      </div>
+
+      <br />
+
+      <div id="formNhap_Huy" class="form-grid" style="display: none">
+        <label>Ký hiệu vé hủy:</label>
+        <select id="id_cauhinh"></select>
+
+        <label>Thời gian hủy:</label>
+        <input id="thoigianhuy" type="text" />
+      </div>
+
+      <div id="btnContainer_Huy" style="text-align: center; margin-top: 15px; display: none">
+        <button onclick="confirmAdd_Huy()">Thêm vé hủy</button>
+      </div>
+
+      <h3>Kết quả:</h3>
+      <pre id="log_Huy"></pre>
+    </div>
+
+    <script>
+      flatpickr("#thoigianhuy", {
+          enableTime: true,
+          dateFormat: "d/m/Y H:i",
+          time_24hr: true,
+          locale: "vn",
+          defaultDate: new Date()
+      });
+
+      function openTab(tabId) {
+        document
+          .querySelectorAll(".tab")
+          .forEach((t) => t.classList.remove("active"));
+        document
+          .querySelectorAll(".tab-content")
+          .forEach((c) => c.classList.remove("active"));
+
+        event.target.classList.add("active");
+        document.getElementById(tabId).classList.add("active");
+      }
+    </script>
+
+    <script src="renderer.js"></script>
+  </body>
+</html>
