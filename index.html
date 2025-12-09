@@ -47,7 +47,7 @@
       /* ---- FORM STYLE (giữ nguyên style cũ của bạn) ---- */
       .form-grid {
         display: grid;
-        grid-template-columns: 170px 400px;
+        grid-template-columns: 180px 410px;
         gap: 12px 20px;
         align-items: center;
       }
@@ -155,7 +155,7 @@
       <h2 style="text-align: center">Thêm Vé Phà</h2>
 
       <div class="form-grid">
-        <label>Chọn phà:</label>
+        <label>Chọn phà: <span style="color:red; font-weight:bold">*</span></label>
         <select id="pha" onchange="showForm()">
           <option value="">-- Chọn --</option>
           <option value="Dinh_Khao">Đình Khao</option>
@@ -166,25 +166,25 @@
       <br />
 
       <div id="formNhap" class="form-grid" style="display: none">
-        <label>Fkey:</label>
+        <label>Fkey: <span style="color:red; font-weight:bold">*</span></label>
         <input id="fkey" type="text" />
 
-        <label>Ký hiệu:</label>
+        <label>Ký hiệu: <span style="color:red; font-weight:bold">*</span></label>
         <input id="kyhieu" type="text" />
 
-        <label>Số vé điện tử (No):</label>
+        <label>Số vé điện tử (No): <span style="color:red; font-weight:bold">*</span></label>
         <input id="sovedientu" type="text" />
 
         <label>Biển số xe:</label>
         <input id="biensoxe" type="text" />
 
-        <label>Tài khoản đăng nhập:</label>
+        <label>Tài khoản đăng nhập: <span style="color:red; font-weight:bold">*</span></label>
         <select id="id_dangnhap"></select>
 
-        <label>Nhân viên bán:</label>
+        <label>Nhân viên bán: <span style="color:red; font-weight:bold">*</span></label>
         <select id="id_nhanvien"></select>
 
-        <label>Số lượng xe:</label>
+        <label>Số lượng xe: <span style="color:red; font-weight:bold">*</span></label>
         <input id="soluongxe" type="number" />
       </div>
 
@@ -201,7 +201,7 @@
       <h2 style="text-align: center">Thêm Vé Hủy</h2>
 
       <div class="form-grid">
-        <label>Chọn phà:</label>
+        <label>Chọn phà: <span style="color:red; font-weight:bold">*</span></label>
         <select id="pha_Huy" onchange="showForm_Huy()">
           <option value="">-- Chọn --</option>
           <option value="Dinh_Khao">Đình Khao</option>
@@ -212,10 +212,10 @@
       <br />
 
       <div id="formNhap_Huy" class="form-grid" style="display: none">
-        <label>Ký hiệu vé hủy:</label>
+        <label>Ký hiệu vé hủy: <span style="color:red; font-weight:bold">*</span></label>
         <select id="id_cauhinh"></select>
 
-        <label>Thời gian hủy:</label>
+        <label>Thời gian hủy: <span style="color:red; font-weight:bold">*</span></label>
         <input id="thoigianhuy" type="text" />
       </div>
 

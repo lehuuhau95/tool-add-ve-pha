@@ -39,7 +39,7 @@ function confirmAdd() {
   const tenNhanVien = document.getElementById("id_nhanvien").options[document.getElementById("id_nhanvien").selectedIndex].text;
   const soLuongXe = document.getElementById("soluongxe").value;
 
-  if (!pha || !fkey || !soKyHieu || !soVeDienTu || !bienSoXe || !idDangNhap || !idNhanVien || !soLuongXe) {
+  if (!pha || !fkey || !soKyHieu || !soVeDienTu  || !idDangNhap || !idNhanVien || !soLuongXe) {
     Swal.fire({
       icon: "warning",
       text: "Vui lòng nhập đầy đủ thông tin!"
@@ -86,7 +86,7 @@ function confirmAdd_Huy() {
   const kyHieu = document.getElementById("id_cauhinh").options[document.getElementById("id_cauhinh").selectedIndex].text;
   const thoiGianHuy = document.getElementById("thoigianhuy").value;
 
-  if (!pha || !idCauHinh || !thoigianhuy) {
+  if (!pha || !idCauHinh || !thoiGianHuy) {
     Swal.fire({
       icon: "warning",
       text: "Vui lòng nhập đầy đủ thông tin!"
